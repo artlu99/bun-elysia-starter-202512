@@ -1,0 +1,22 @@
+{
+  "name": "bun-elysia-starter-202512",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "bun build --compile --minify-whitespace --minify-syntax --target bun --outfile build/orchestratr-server src/index.ts",
+    "db:migrate": "cat $(ls -1 db/migration-*.sql | sort -V) | sqlite3 db/store.db3",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.1",
+    "@elysiajs/openapi": "^1.4.13",
+    "drizzle-orm": "^0.45.1",
+    "elysia": "^1.4.19",
+    "lefthook": "^2.0.13",
+    "radash": "^12.1.1",
+    "tiny-invariant": "^1.3.3"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.5"
+  },
+  "module": "src/index.js"
+}
